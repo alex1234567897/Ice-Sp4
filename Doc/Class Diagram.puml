@@ -1,0 +1,73 @@
+@startuml
+
+Class ArcadeSystem{
+    + seeHighScore()
+    + seePersonalRecord()
+    + SeeGames()
+ }
+
+Class Highscore{
+  + saveHighScores()
+}
+
+Class Games{
+    + chooseGame()
+
+}
+
+
+Class Snake{
+- points
+
++ controls()
++ apples()
++ levels()
++ Lives()
++getPoints()
+}
+Class Game3
+
+Class SpaceInvaders{
+- points
+
++ controls()
++ enemiesPointCheck()
++ Ufo()
++ Squid()
++ Crab()
++ octopus()
++ lives()
+
++ getPoints()
+}
+interface PauseMenu{
+ + startGame()
+ + pause()
+ + endGame()
+ + reset()
+}
+
+Class Player{
+- UserName
+- personalRecord --> database
++ personalRecordSpaceInvaders()
++ personalRecordSnake()
++ personalRecordGame3()
++ createPlayer()
+}
+
+ArcadeSystem <-- Games
+Games <-- SpaceInvaders
+Games <-- Snake
+Games <-- Game3
+PauseMenu --> SpaceInvaders
+PauseMenu --> Snake
+PauseMenu --> Game3
+Player <- SpaceInvaders
+Player <- Snake
+Player <- Game3
+
+Highscore --> ArcadeSystem
+Player --> Highscore
+
+@enduml
