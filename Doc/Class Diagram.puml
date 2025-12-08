@@ -3,11 +3,15 @@
 Class ArcadeSystem{
     + seeHighScore()
     + seePersonalRecord()
-    + SeeGames()
+    + seeGames()
  }
 
 Class Highscore{
   + saveHighScores()
+}
+
+Class DbHandler{
+
 }
 
 Class Games{
@@ -22,8 +26,8 @@ Class Snake{
 + controls()
 + apples()
 + levels()
-+ Lives()
-+getPoints()
++ lives()
++ getPoints()
 }
 Class Game3
 
@@ -32,17 +36,17 @@ Class SpaceInvaders{
 
 + controls()
 + enemiesPointCheck()
-+ Ufo()
-+ Squid()
-+ Crab()
++ ufo()
++ squid()
++ crab()
 + octopus()
 + lives()
 
 + getPoints()
 }
-interface PauseMenu{
+interface GameMenu{
  + startGame()
- + pause()
+ + Resume()
  + endGame()
  + reset()
 }
@@ -60,14 +64,16 @@ ArcadeSystem <-- Games
 Games <-- SpaceInvaders
 Games <-- Snake
 Games <-- Game3
-PauseMenu --> SpaceInvaders
-PauseMenu --> Snake
-PauseMenu --> Game3
+GameMenu --> SpaceInvaders
+GameMenu --> Snake
+GameMenu --> Game3
 Player <- SpaceInvaders
 Player <- Snake
 Player <- Game3
 
 Highscore --> ArcadeSystem
 Player --> Highscore
+DbHandler --> Highscore
+DbHandler --> Player
 
 @enduml
