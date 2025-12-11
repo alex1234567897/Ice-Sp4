@@ -11,11 +11,13 @@ Class DbHandler{
 Class Snake{
 - points
 
++ gameSetup()
++ snakeCharacter()
 + controls()
 + apples()
-+ levels()
 + lives()
 + getPoints()
++ sounds()
 }
 
 Class SpaceInvaders{
@@ -51,7 +53,7 @@ interface settingsMenu {
 + return()
 }
 
-interface chooseGameMenu {
+class chooseGameMenu {
 + game1()
 + game2()
 + game3()
