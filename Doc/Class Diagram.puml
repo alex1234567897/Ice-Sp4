@@ -1,11 +1,5 @@
 @startuml
 
-Class ArcadeSystem{
-    + seeHighScore()
-    + seePersonalRecord()
-    + seeGames()
- }
-
 Class Highscore{
   + saveHighScores()
 }
@@ -13,12 +7,6 @@ Class Highscore{
 Class DbHandler{
 
 }
-
-Class Games{
-    + chooseGame()
-
-}
-
 
 Class Snake{
 - points
@@ -29,7 +17,6 @@ Class Snake{
 + lives()
 + getPoints()
 }
-Class Game3
 
 Class SpaceInvaders{
 - points
@@ -45,35 +32,40 @@ Class SpaceInvaders{
 + getPoints()
 }
 interface GameMenu{
- + startGame()
- + Resume()
- + endGame()
+ + resume()
+ + mainMenu()
  + reset()
+ + exit()
 }
 
-Class Player{
-- UserName
-- personalRecord --> database
-+ personalRecordSpaceInvaders()
-+ personalRecordSnake()
-+ personalRecordGame3()
-+ createPlayer()
+interface MainMenu {
++ chooseGame()
++ settings()
++ exit()
 }
 
-ArcadeSystem <-- Games
-Games <-- SpaceInvaders
-Games <-- Snake
-Games <-- Game3
+interface settingsMenu {
++ IPAdress()
++ screenSize()
++ audio()
++ return()
+}
+
+interface chooseGameMenu {
++ game1()
++ game2()
++ game3()
++ return()
+}
+
+
+MainMenu --> chooseGameMenu
+MainMenu --> settingsMenu
+chooseGameMenu --> SpaceInvaders
+chooseGameMenu --> Snake
+
 GameMenu --> SpaceInvaders
 GameMenu --> Snake
-GameMenu --> Game3
-Player <- SpaceInvaders
-Player <- Snake
-Player <- Game3
-
-Highscore --> ArcadeSystem
-Player --> Highscore
 DbHandler --> Highscore
-DbHandler --> Player
 
 @enduml
